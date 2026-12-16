@@ -68,7 +68,7 @@ jobs:
         run: |
           sh build.sh
           app=KeepMyMacAwake.app
-          lipo -verify_arch arm64 "$app/Contents/MacOS/KeepMyMacAwake"
+          lipo "$app/Contents/MacOS/KeepMyMacAwake" -verify_arch arm64
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$VERSION"
           ditto -c -k --keepParent "$app" "KeepMyMacAwake-$VERSION-arm64.zip"
 
