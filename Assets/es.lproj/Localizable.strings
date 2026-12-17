@@ -38,3 +38,8 @@
 "The Mac went to sleep while sleep was blocked. Keep awake is now off." = "El Mac entró en reposo a pesar del bloqueo. El interruptor se ha desactivado.";
 "Language" = "Idioma";
 "System Default" = "Predeterminado del sistema";
+"Automatically check for updates" = "Buscar actualizaciones automáticamente";
+"Check for Updates…" = "Buscar actualizaciones…";
+"End this session and update?" = "¿Finalizar esta sesión y actualizar?";
+"Your Mac may sleep after the app restarts." = "El Mac puede entrar en reposo cuando se reinicie la app.";
+"End Session and Update" = "Finalizar sesión y actualizar";

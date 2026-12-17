@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Preferences: View {
     @ObservedObject var session: Session
+    @ObservedObject var updates: Updates
     @Binding var language: AppLanguage
 
     var body: some View {
@@ -23,6 +24,18 @@ struct Preferences: View {
                 Stepper("Turn off at \(session.threshold)%", value: $session.threshold, in: 1...99)
             } footer: {
                 Text("On battery, the switch turns off at this level. Plugging in won’t turn it back on.")
+            }
+
+            if updates.isConfigured {
+                Section {
+                    Toggle("Automatically check for updates", isOn: Binding(
+                        get: { updates.automatic }, set: updates.setAutomatic
+                    ))
+                    .toggleStyle(.checkbox)
+
+                    Button("Check for Updates…", action: updates.check)
+                        .disabled(!updates.canCheck)
+                }
             }
         }
         .formStyle(.grouped)
@@ -48,6 +61,6 @@ struct Preferences: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
-        .frame(width: 424, height: 316)
+        .frame(width: 424, height: updates.isConfigured ? 420 : 316)
     }
 }

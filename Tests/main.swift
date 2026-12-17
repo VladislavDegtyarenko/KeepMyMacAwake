@@ -37,3 +37,15 @@ for language in languages {
 }
 
 print("\(english.count) strings checked in \(languages.count) languages")
+
+let infoData = try Data(contentsOf: URL(fileURLWithPath: "Info.plist"))
+let info = try PropertyListSerialization.propertyList(from: infoData, format: nil) as! [String: Any]
+assert(info["SUEnableAutomaticChecks"] as? Bool == false)
+assert(info["SUScheduledCheckInterval"] as? Int == 86_400)
+assert(info["SUAllowsAutomaticUpdates"] as? Bool == false)
+assert(info["SUSendProfileInfo"] as? Bool == false)
+assert(info["SURequireSignedFeed"] as? Bool == true)
+assert(info["SURequireFeedBundleIdentifier"] as? Bool == true)
+assert(info["SUVerifyUpdateBeforeExtraction"] as? Bool == true)
+assert(info["SUFeedURL"] as? String == "https://github.com/VladislavDegtyarenko/KeepMyMacAwake/releases/latest/download/appcast.xml")
+print("Sparkle update policy checks passed")

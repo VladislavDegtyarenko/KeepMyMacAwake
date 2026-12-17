@@ -38,3 +38,8 @@
 "The Mac went to sleep while sleep was blocked. Keep awake is now off." = "O Mac entrou em repouso apesar do bloqueio. A função foi desativada.";
 "Language" = "Idioma";
 "System Default" = "Padrão do sistema";
+"Automatically check for updates" = "Buscar atualizações automaticamente";
+"Check for Updates…" = "Buscar Atualizações…";
+"End this session and update?" = "Encerrar esta sessão e atualizar?";
+"Your Mac may sleep after the app restarts." = "O Mac pode entrar em repouso após a reinicialização do app.";
+"End Session and Update" = "Encerrar sessão e atualizar";

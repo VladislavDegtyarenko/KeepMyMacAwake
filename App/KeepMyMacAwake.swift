@@ -4,6 +4,7 @@ import SwiftUI
 struct KeepMyMacAwake: App {
     @AppStorage(AppLanguage.STORAGE_KEY) private var language = AppLanguage.system
     @StateObject private var session = Session()
+    @StateObject private var updates = Updates()
 
     var body: some Scene {
         Window("KeepMyMacAwake", id: "main") {
@@ -14,6 +15,7 @@ struct KeepMyMacAwake: App {
                 SleepMessage(status: session.status)
             }
             .frame(width: 336, height: 224)
+            .onAppear { updates.start(session: session) }
             .toolbar {
                 SettingsLink {
                     Label("Settings", systemImage: "gearshape")
@@ -30,7 +32,7 @@ struct KeepMyMacAwake: App {
         .windowResizability(.contentSize)
 
         Settings {
-            Preferences(session: session, language: $language)
+            Preferences(session: session, updates: updates, language: $language)
                 .environment(\.locale, language.locale)
         }
     }

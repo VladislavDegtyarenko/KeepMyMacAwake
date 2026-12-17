@@ -38,3 +38,8 @@
 "The Mac went to sleep while sleep was blocked. Keep awake is now off." = "スリープ防止中にMacがスリープしました。機能をオフにしました。";
 "Language" = "言語";
 "System Default" = "システム設定に従う";
+"Automatically check for updates" = "アップデートを自動的に確認";
+"Check for Updates…" = "アップデートを確認…";
+"End this session and update?" = "セッションを終了してアップデートしますか？";
+"Your Mac may sleep after the app restarts." = "アプリの再起動後、Macがスリープすることがあります。";
+"End Session and Update" = "セッションを終了してアップデート";

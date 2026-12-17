@@ -38,3 +38,8 @@
 "The Mac went to sleep while sleep was blocked. Keep awake is now off." = "The Mac went to sleep while sleep was blocked. Keep awake is now off.";
 "Language" = "Language";
 "System Default" = "System Default";
+"Automatically check for updates" = "Automatically check for updates";
+"Check for Updates…" = "Check for Updates…";
+"End this session and update?" = "End this session and update?";
+"Your Mac may sleep after the app restarts." = "Your Mac may sleep after the app restarts.";
+"End Session and Update" = "End Session and Update";
