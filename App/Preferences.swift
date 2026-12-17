@@ -2,9 +2,17 @@ import SwiftUI
 
 struct Preferences: View {
     @ObservedObject var session: Session
+    @Binding var language: AppLanguage
 
     var body: some View {
         Form {
+            Picker("Language", selection: $language) {
+                ForEach(AppLanguage.allCases, id: \.self) { option in
+                    Text(verbatim: option.nativeName).tag(option)
+                }
+            }
+            .pickerStyle(.menu)
+
             Picker("Power source", selection: $session.source) {
                 ForEach(Source.allCases, id: \.self) { source in
                     Text(source.title).tag(source)
@@ -18,6 +26,28 @@ struct Preferences: View {
             }
         }
         .formStyle(.grouped)
-        .frame(width: 424, height: 212)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            HStack {
+                Link(destination: URL(string: "https://www.vd-developer.online/")!) {
+                    HStack(spacing: 4) {
+                        Text("Made by Vladyslav Dihtiarenko")
+                        Image(systemName: "arrow.up.right.square")
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(Color(nsColor: .linkColor))
+                }
+                .help("www.vd-developer.online")
+
+                Spacer()
+                if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+                    Text("Version \(version)")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .font(.caption)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 16)
+        }
+        .frame(width: 424, height: 316)
     }
 }

@@ -15,3 +15,25 @@ for source in Source.allCases {
 }
 
 print("48 power checks passed")
+
+/** Read the translations shipped for one language. */
+func translations(_ language: String) throws -> [String: String] {
+    let url = URL(fileURLWithPath: "Assets/\(language).lproj/Localizable.strings")
+    return try PropertyListDecoder().decode([String: String].self, from: Data(contentsOf: url))
+}
+
+let english = try translations("en")
+let languages = AppLanguage.allCases.filter { $0 != .system }.map(\.rawValue)
+for language in languages {
+    let strings = try translations(language)
+    assert(strings.keys == english.keys, "Mismatched keys for \(language)")
+    for (key, value) in strings {
+        assert(!value.isEmpty, "Missing translation for \(language): \(key)")
+        for token in ["%lld", "%%", "%@"] {
+            assert(key.components(separatedBy: token).count == value.components(separatedBy: token).count,
+                   "Invalid format for \(language): \(key)")
+        }
+    }
+}
+
+print("\(english.count) strings checked in \(languages.count) languages")

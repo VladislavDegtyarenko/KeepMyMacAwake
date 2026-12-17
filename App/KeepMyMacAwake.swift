@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct KeepMyMacAwake: App {
+    @AppStorage(AppLanguage.STORAGE_KEY) private var language = AppLanguage.system
     @StateObject private var session = Session()
 
     var body: some Scene {
@@ -24,11 +25,13 @@ struct KeepMyMacAwake: App {
             } message: {
                 Text(session.error ?? "")
             }
+            .environment(\.locale, language.locale)
         }
         .windowResizability(.contentSize)
 
         Settings {
-            Preferences(session: session)
+            Preferences(session: session, language: $language)
+                .environment(\.locale, language.locale)
         }
     }
 }

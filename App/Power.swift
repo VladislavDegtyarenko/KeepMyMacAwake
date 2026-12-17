@@ -8,9 +8,9 @@ enum Source: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .both: "Battery & Power Adapter"
-        case .ac: "Power Adapter Only"
-        case .battery: "Battery Only"
+        case .both: AppLanguage.localized("Battery & Power Adapter")
+        case .ac: AppLanguage.localized("Power Adapter Only")
+        case .battery: AppLanguage.localized("Battery Only")
         }
     }
 }
