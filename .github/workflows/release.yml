@@ -71,11 +71,11 @@ jobs:
       - name: Build and package for Apple Silicon
         run: |
           sh build.sh
-          app=KeepMyMacAwake.app
-          lipo "$app/Contents/MacOS/KeepMyMacAwake" -verify_arch arm64
+          app=MyMacNeverSleeps.app
+          lipo "$app/Contents/MacOS/MyMacNeverSleeps" -verify_arch arm64
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$VERSION"
           mkdir -p dist
-          ditto -c -k --keepParent "$app" "dist/KeepMyMacAwake-$VERSION-arm64.zip"
+          ditto -c -k --keepParent "$app" "dist/MyMacNeverSleeps-$VERSION-arm64.zip"
 
       - name: Prepare release notes
         env:
@@ -83,7 +83,7 @@ jobs:
         run: |
           gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
             -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" --jq .body > notes.md
-          cp notes.md "dist/KeepMyMacAwake-$VERSION-arm64.txt"
+          cp notes.md "dist/MyMacNeverSleeps-$VERSION-arm64.txt"
           printf '\nIf you use version 1.1, download and install this release manually once to enable in-app updates.\n' >> notes.md
 
       - name: Sign the update archive and feed
@@ -101,5 +101,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "dist/KeepMyMacAwake-$VERSION-arm64.zip" dist/appcast.xml \
-            --target "$GITHUB_SHA" --title "KeepMyMacAwake $VERSION" --notes-file notes.md
+          gh release create "v$VERSION" "dist/MyMacNeverSleeps-$VERSION-arm64.zip" dist/appcast.xml \
+            --target "$GITHUB_SHA" --title "MyMacNeverSleeps $VERSION" --notes-file notes.md

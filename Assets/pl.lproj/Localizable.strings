@@ -23,7 +23,7 @@
 "Made by Vladyslav Dihtiarenko" = "Autor: Vladyslav Dihtiarenko";
 "Version %@" = "Wersja %@";
 "Install the system service?" = "Zainstalować usługę systemową?";
-"KeepMyMacAwake needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "Aby zarządzać usypianiem, KeepMyMacAwake wymaga usługi systemowej. macOS poprosi o hasło administratora. Nie wkładaj aktywnego Maca do torby.";
+"MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "Aby zarządzać usypianiem, MyMacNeverSleeps wymaga usługi systemowej. macOS poprosi o hasło administratora. Nie wkładaj aktywnego Maca do torby.";
 "Install" = "Zainstaluj";
 "Cancel" = "Anuluj";
 "Monitor battery charge and power source" = "Monitoruj poziom naładowania baterii i źródło zasilania";

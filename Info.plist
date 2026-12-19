@@ -5,13 +5,13 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>KeepMyMacAwake</string>
+	<string>MyMacNeverSleeps</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon.icns</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.keepmymacawake.app</string>
 	<key>CFBundleName</key>
-	<string>KeepMyMacAwake</string>
+	<string>MyMacNeverSleeps</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -23,7 +23,7 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
-	<string>https://github.com/VladislavDegtyarenko/KeepMyMacAwake/releases/latest/download/appcast.xml</string>
+	<string>https://github.com/VladislavDegtyarenko/MyMacNeverSleeps/releases/latest/download/appcast.xml</string>
 	<key>SUEnableAutomaticChecks</key>
 	<false/>
 	<key>SUScheduledCheckInterval</key>
