@@ -8,6 +8,10 @@ on:
         description: 'Version number, for example 1.2 or 1.2.1'
         required: true
         type: string
+      highlights:
+        description: 'Optional Sparkle highlights separated by |. Leave blank to use PR titles.'
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -79,11 +83,12 @@ jobs:
 
       - name: Prepare release notes
         env:
+          HIGHLIGHTS: ${{ inputs.highlights }}
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
             -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" --jq .body > notes.md
-          cp notes.md "dist/MyMacNeverSleeps-$VERSION-arm64.txt"
+          python3 .github/sparkle_notes.py > "dist/MyMacNeverSleeps-$VERSION-arm64.html"
           printf '\nIf you use version 1.1, download and install this release manually once to enable in-app updates.\n' >> notes.md
 
       - name: Sign the update archive and feed
@@ -96,6 +101,20 @@ jobs:
             --download-url-prefix "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v$VERSION/" dist
           grep -q 'sparkle:edSignature=' dist/appcast.xml
           grep -q 'sparkle-signatures:' dist/appcast.xml
+
+      - name: Verify the embedded Sparkle notes
+        shell: python3 {0}
+        run: |
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree
+
+          expected = Path(f"dist/MyMacNeverSleeps-{os.environ['VERSION']}-arm64.html").read_text()
+          description = ElementTree.parse("dist/appcast.xml").find("./channel/item/description")
+          if description is None or (description.text or "").strip() != expected.strip():
+              raise SystemExit("Sparkle did not embed the generated HTML.")
+          if "plain-text" in description.attrib.values():
+              raise SystemExit("Sparkle would display the HTML as plain text.")
 
       - name: Publish GitHub release
         env:
