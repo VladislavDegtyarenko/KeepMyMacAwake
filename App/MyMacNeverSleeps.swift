@@ -1,11 +1,11 @@
 import SwiftUI
 
 @main
-struct KeepMyMacAwake: App {
+struct MyMacNeverSleeps: App {
     @StateObject private var session = Session()
 
     var body: some Scene {
-        Window("KeepMyMacAwake", id: "main") {
+        Window("MyMacNeverSleeps", id: "main") {
             VStack(spacing: 16) {
                 Toggle("Keep Mac awake", isOn: Binding(get: { session.isOn }, set: session.toggle))
                     .toggleStyle(GhostSwitch())
@@ -19,7 +19,7 @@ struct KeepMyMacAwake: App {
                 }
                 .help("Settings")
             }
-            .alert("KeepMyMacAwake", isPresented: Binding(get: { session.error != nil }, set: { _ in session.error = nil })) {
+            .alert("MyMacNeverSleeps", isPresented: Binding(get: { session.error != nil }, set: { _ in session.error = nil })) {
                 Button("OK") { session.error = nil }
             } message: {
                 Text(session.error ?? "")

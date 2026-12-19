@@ -66,7 +66,7 @@ final class Session: ObservableObject {
         if !FileManager.default.fileExists(atPath: Installer.PLIST) {
             let alert = NSAlert()
             alert.messageText = "Install the system service?"
-            alert.informativeText = "KeepMyMacAwake needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag."
+            alert.informativeText = "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag."
             alert.addButton(withTitle: "Install")
             alert.addButton(withTitle: "Cancel")
             guard alert.runModal() == .alertFirstButtonReturn else {
