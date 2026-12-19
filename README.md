@@ -18,7 +18,7 @@ The app uses an ad hoc signature and has not been notarized by Apple. macOS may 
 
 ## Keep your Mac awake
 
-Click or drag the ghost switch. Wait for the app to confirm that your Mac is awake before closing the lid.
+Click or drag the ghost switch in the main window or click the menu bar ghost to use the same controls. Closing the window keeps the app running. The menu bar ghost shows open eyes when active, pause bars when paused and closed eyes when off. Wait for the app to confirm that your Mac is awake before closing the lid.
 
 - In Settings, choose battery, power adapter or both. Switching to an excluded power source pauses the session. Switching back resumes it.
 - On battery, the switch turns off at 20% by default. You can change this limit in Settings. After a low-battery stop, turn the switch on manually when ready.
