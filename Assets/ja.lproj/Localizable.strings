@@ -21,6 +21,7 @@
 "Turn off at %lld%%" = "残量%lld%%でオフ";
 "On battery, the switch turns off at this level. Plugging in won’t turn it back on." = "バッテリー使用時は、この残量で自動的にオフになります。電源に接続しても自動的にはオンになりません。";
 "Made by Vladyslav Dihtiarenko" = "作成者：Vladyslav Dihtiarenko";
+"Support the developer" = "開発者を支援する";
 "Version %@" = "バージョン %@";
 "Install the system service?" = "システムサービスをインストールしますか？";
 "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "MyMacNeverSleepsでスリープを制御するには、システムサービスが必要です。macOSが管理者パスワードを求めます。Macが起動中でスリープしていないときは、バッグに入れないでください。";

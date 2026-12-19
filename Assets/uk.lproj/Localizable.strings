@@ -21,6 +21,7 @@
 "Turn off at %lld%%" = "Вимикати за заряду %lld%%";
 "On battery, the switch turns off at this level. Plugging in won’t turn it back on." = "Під час роботи від акумулятора перемикач вимкнеться за цього рівня заряду. Під’єднання до мережі не ввімкне його автоматично.";
 "Made by Vladyslav Dihtiarenko" = "Автор: Vladyslav Dihtiarenko";
+"Support the developer" = "Підтримати розробника";
 "Version %@" = "Версія %@";
 "Install the system service?" = "Установити системну службу?";
 "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "Для керування режимом сну MyMacNeverSleeps потрібна системна служба. macOS запитає пароль адміністратора. Не кладіть активний Mac у сумку.";

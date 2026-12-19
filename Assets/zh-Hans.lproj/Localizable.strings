@@ -21,6 +21,7 @@
 "Turn off at %lld%%" = "电量降至 %lld%% 时关闭";
 "On battery, the switch turns off at this level. Plugging in won’t turn it back on." = "使用电池时，电量降至此值会自动关闭开关。接通电源后不会自动重新打开。";
 "Made by Vladyslav Dihtiarenko" = "作者：Vladyslav Dihtiarenko";
+"Support the developer" = "支持开发者";
 "Version %@" = "版本 %@";
 "Install the system service?" = "要安装系统服务吗？";
 "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "MyMacNeverSleeps 需要安装系统服务才能管理睡眠。macOS 会要求你输入管理员密码。请勿将仍在运行的 Mac 放入包中。";
