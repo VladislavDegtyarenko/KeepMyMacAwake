@@ -26,9 +26,15 @@ Click or drag the ghost switch. Wait for the app to confirm that your Mac is awa
 
 **Keep your Mac ventilated. Turn the switch off before putting it in a bag.**
 
+## Updates
+
+Version 1.1 needs one manual upgrade to a release with Sparkle. Quit the old app and install MyMacNeverSleeps in its place. Your power settings and the installed sleep service carry over.
+
+In a release with Sparkle, open Settings to check for updates manually or enable daily checks. You choose when to install an update.
+
 ## Build from source
 
-Install the Xcode Command Line Tools. From the project folder, run:
+Install the Xcode Command Line Tools. The first build downloads Sparkle and verifies its checksum. Local builds omit update controls unless you supply the release public key in `SPARKLE_PUBLIC_KEY`. From the project folder, run:
 
 ```sh
 sh test.sh

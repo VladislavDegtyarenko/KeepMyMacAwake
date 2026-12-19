@@ -2,7 +2,9 @@ import SwiftUI
 
 @main
 struct MyMacNeverSleeps: App {
+    @AppStorage(AppLanguage.STORAGE_KEY) private var language = AppLanguage.system
     @StateObject private var session = Session()
+    @StateObject private var updates = Updates()
 
     var body: some Scene {
         Window("MyMacNeverSleeps", id: "main") {
@@ -13,6 +15,7 @@ struct MyMacNeverSleeps: App {
                 SleepMessage(status: session.status)
             }
             .frame(width: 336, height: 224)
+            .onAppear { updates.start(session: session) }
             .toolbar {
                 SettingsLink {
                     Label("Settings", systemImage: "gearshape")
@@ -24,11 +27,13 @@ struct MyMacNeverSleeps: App {
             } message: {
                 Text(session.error ?? "")
             }
+            .environment(\.locale, language.locale)
         }
         .windowResizability(.contentSize)
 
         Settings {
-            Preferences(session: session)
+            Preferences(session: session, updates: updates, language: $language)
+                .environment(\.locale, language.locale)
         }
     }
 }

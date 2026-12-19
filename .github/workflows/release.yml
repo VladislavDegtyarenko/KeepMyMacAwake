@@ -22,6 +22,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 20
     env:
+      SPARKLE_PUBLIC_KEY: ${{ vars.SPARKLE_PUBLIC_KEY }}
       VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -36,6 +37,9 @@ jobs:
           import plistlib
           import re
           import subprocess
+
+          if not os.getenv("SPARKLE_PUBLIC_KEY"):
+              raise SystemExit("Set the SPARKLE_PUBLIC_KEY repository variable before releasing.")
 
           version = os.environ["VERSION"]
           pattern = r"[1-9][0-9]{0,3}\.(?:0|[1-9][0-9]?)(?:\.(?:0|[1-9][0-9]?))?"  # Major.minor with optional patch
@@ -70,11 +74,32 @@ jobs:
           app=MyMacNeverSleeps.app
           lipo "$app/Contents/MacOS/MyMacNeverSleeps" -verify_arch arm64
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$VERSION"
-          ditto -c -k --keepParent "$app" "MyMacNeverSleeps-$VERSION-arm64.zip"
+          mkdir -p dist
+          ditto -c -k --keepParent "$app" "dist/MyMacNeverSleeps-$VERSION-arm64.zip"
+
+      - name: Prepare release notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="v$VERSION" -f target_commitish="$GITHUB_SHA" --jq .body > notes.md
+          cp notes.md "dist/MyMacNeverSleeps-$VERSION-arm64.txt"
+          printf '\nIf you use version 1.1, download and install this release manually once to enable in-app updates.\n' >> notes.md
+
+      - name: Sign the update archive and feed
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          : "${SPARKLE_PRIVATE_KEY:?Set the SPARKLE_PRIVATE_KEY repository secret before releasing.}"
+          printf '%s' "$SPARKLE_PRIVATE_KEY" | .build/sparkle/bin/generate_appcast \
+            --ed-key-file - --embed-release-notes \
+            --download-url-prefix "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/v$VERSION/" dist
+          grep -q 'sparkle:edSignature=' dist/appcast.xml
+          grep -q 'sparkle-signatures:' dist/appcast.xml
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" "MyMacNeverSleeps-$VERSION-arm64.zip" \
-            --target "$GITHUB_SHA" --title "MyMacNeverSleeps $VERSION" --generate-notes
+          gh release create "v$VERSION" "dist/MyMacNeverSleeps-$VERSION-arm64.zip" dist/appcast.xml \
+            --target "$GITHUB_SHA" --title "MyMacNeverSleeps $VERSION" --notes-file notes.md

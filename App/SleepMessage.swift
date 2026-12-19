@@ -7,7 +7,7 @@ enum SleepStatus: Equatable {
 struct SleepMessage: View {
     let status: SleepStatus
 
-    private var message: (icon: String, color: Color, title: String, detail: String) {
+    private var message: (icon: String, color: Color, title: LocalizedStringKey, detail: LocalizedStringKey) {
         switch status {
         case .off:
             ("moon.zzz.fill", .indigo, "Your Mac can sleep", "Turn on to keep it awake with the lid closed.")

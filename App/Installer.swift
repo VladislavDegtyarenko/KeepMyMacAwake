@@ -7,7 +7,7 @@ enum Installer {
     /** Authorize only initial setup. Verify the copied executable before installing it. */
     static func install() throws {
         guard let helper = Bundle.main.url(forResource: "SleepService", withExtension: nil) else {
-            throw Failure("The system service is missing from the app.")
+            throw Failure(AppLanguage.localized("The system service is missing from the app."))
         }
 
         let staging = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -44,13 +44,13 @@ enum Installer {
         let escaped = script.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
         let command = "do shell script \"\(escaped)\" with administrator privileges"
         guard let appleScript = NSAppleScript(source: command) else {
-            throw Failure("Could not prepare the installation.")
+            throw Failure(AppLanguage.localized("Could not prepare the installation."))
         }
 
         var error: NSDictionary?
         appleScript.executeAndReturnError(&error)
         if let error {
-            throw Failure(error[NSAppleScript.errorMessage] as? String ?? "Could not install the system service.")
+            throw Failure(error[NSAppleScript.errorMessage] as? String ?? AppLanguage.localized("Could not install the system service."))
         }
     }
 }

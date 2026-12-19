@@ -47,6 +47,9 @@ struct GhostTrack: View, Animatable {
                     .opacity(max(0, wake * 3 - 2)).offset(x: -48 - (1 - wake) * 16)
             }
             .font(.system(size: 38, weight: .bold, design: .rounded))
+            .lineLimit(1)
+            .minimumScaleFactor(0.55)
+            .frame(width: 92)
 
             TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { context in
                 let time = reduceMotion ? 1.0 : context.date.timeIntervalSinceReferenceDate

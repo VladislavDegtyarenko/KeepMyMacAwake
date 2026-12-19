@@ -65,10 +65,10 @@ final class Session: ObservableObject {
 
         if !FileManager.default.fileExists(atPath: Installer.PLIST) {
             let alert = NSAlert()
-            alert.messageText = "Install the system service?"
-            alert.informativeText = "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag."
-            alert.addButton(withTitle: "Install")
-            alert.addButton(withTitle: "Cancel")
+            alert.messageText = AppLanguage.localized("Install the system service?")
+            alert.informativeText = AppLanguage.localized("MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag.")
+            alert.addButton(withTitle: AppLanguage.localized("Install"))
+            alert.addButton(withTitle: AppLanguage.localized("Cancel"))
             guard alert.runModal() == .alertFirstButtonReturn else {
                 return
             }
@@ -83,7 +83,7 @@ final class Session: ObservableObject {
 
         activity = ProcessInfo.processInfo.beginActivity(
             options: .userInitiatedAllowingIdleSystemSleep,
-            reason: "Monitor battery charge and power source"
+            reason: AppLanguage.localized("Monitor battery charge and power source")
         )
         isOn = true
         let heartbeat = Timer(timeInterval: 4, repeats: true) { [weak self] _ in
@@ -104,7 +104,7 @@ final class Session: ObservableObject {
         switch power?.mode(source: source, threshold: threshold) ?? .unavailable {
         case .unavailable:
             stop()
-            error = "Could not read the power source or battery charge."
+            error = AppLanguage.localized("Could not read the power source or battery charge.")
         case .low:
             stop()
             status = .lowBattery(threshold)
@@ -141,9 +141,9 @@ final class Session: ObservableObject {
 
             stop()
             if response == BUSY {
-                error = "Another app or a macOS setting is already preventing sleep."
+                error = AppLanguage.localized("Another app or a macOS setting is already preventing sleep.")
             } else if error == nil {
-                error = response < 0 ? "Could not connect to the system service." : "macOS did not confirm that sleep is blocked."
+                error = response < 0 ? AppLanguage.localized("Could not connect to the system service.") : AppLanguage.localized("macOS did not confirm that sleep is blocked.")
             }
 
             return
@@ -162,7 +162,7 @@ final class Session: ObservableObject {
         close(socket)
         socket = -1
         if response != DISABLE && sleepDisabled() != 0 {
-            error = "Could not confirm that sleep is allowed again. Check your power settings."
+            error = AppLanguage.localized("Could not confirm that sleep is allowed again. Check your power settings.")
             return false
         }
 
@@ -184,7 +184,7 @@ final class Session: ObservableObject {
     @objc private func willSleep() {
         if socket >= 0 {
             stop()
-            error = "The Mac went to sleep while sleep was blocked. Keep awake is now off."
+            error = AppLanguage.localized("The Mac went to sleep while sleep was blocked. Keep awake is now off.")
         }
     }
 }
