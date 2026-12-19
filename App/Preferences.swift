@@ -41,15 +41,22 @@ struct Preferences: View {
         .formStyle(.grouped)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             HStack {
-                Link(destination: URL(string: "https://www.vd-developer.online/")!) {
-                    HStack(spacing: 4) {
-                        Text("Made by Vladyslav Dihtiarenko")
-                        Image(systemName: "arrow.up.right.square")
-                            .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 6) {
+                    Link(destination: URL(string: "https://www.vd-developer.online/")!) {
+                        HStack(spacing: 4) {
+                            Text("Made by Vladyslav Dihtiarenko")
+                            Image(systemName: "arrow.up.right.square")
+                                .accessibilityHidden(true)
+                        }
                     }
-                    .foregroundStyle(Color(nsColor: .linkColor))
+                    .help("www.vd-developer.online")
+
+                    Link(destination: URL(string: "https://monobase.com.ua/77PRpdwKEegT3p")!) {
+                        Label("Support the developer", systemImage: "heart")
+                    }
+                    .help("monobase.com.ua")
                 }
-                .help("www.vd-developer.online")
+                .foregroundStyle(Color(nsColor: .linkColor))
 
                 Spacer()
                 if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
@@ -61,6 +68,6 @@ struct Preferences: View {
             .padding(.horizontal, 20)
             .padding(.bottom, 16)
         }
-        .frame(width: 424, height: updates.isConfigured ? 420 : 316)
+        .frame(width: 424, height: updates.isConfigured ? 444 : 340)
     }
 }

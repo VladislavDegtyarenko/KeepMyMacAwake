@@ -21,6 +21,7 @@
 "Turn off at %lld%%" = "Wyłącz przy %lld%%";
 "On battery, the switch turns off at this level. Plugging in won’t turn it back on." = "Podczas pracy na baterii funkcja wyłączy się przy tym poziomie naładowania. Podłączenie zasilacza nie włączy jej ponownie.";
 "Made by Vladyslav Dihtiarenko" = "Autor: Vladyslav Dihtiarenko";
+"Support the developer" = "Wesprzyj programistę";
 "Version %@" = "Wersja %@";
 "Install the system service?" = "Zainstalować usługę systemową?";
 "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "Aby zarządzać usypianiem, MyMacNeverSleeps wymaga usługi systemowej. macOS poprosi o hasło administratora. Nie wkładaj aktywnego Maca do torby.";

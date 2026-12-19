@@ -21,6 +21,7 @@
 "Turn off at %lld%%" = "Turn off at %lld%%";
 "On battery, the switch turns off at this level. Plugging in won’t turn it back on." = "On battery, the switch turns off at this level. Plugging in won’t turn it back on.";
 "Made by Vladyslav Dihtiarenko" = "Made by Vladyslav Dihtiarenko";
+"Support the developer" = "Support the developer";
 "Version %@" = "Version %@";
 "Install the system service?" = "Install the system service?";
 "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag." = "MyMacNeverSleeps needs a system service to manage sleep. macOS will ask for an administrator password. Do not place an awake Mac in a bag.";
