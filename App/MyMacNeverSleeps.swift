@@ -8,28 +8,42 @@ struct MyMacNeverSleeps: App {
 
     var body: some Scene {
         Window("MyMacNeverSleeps", id: "main") {
-            VStack(spacing: 16) {
-                Toggle("Keep Mac awake", isOn: Binding(get: { session.isOn }, set: session.toggle))
-                    .toggleStyle(GhostSwitch())
-
-                SleepMessage(status: session.status)
-            }
-            .frame(width: 336, height: 224)
-            .onAppear { updates.start(session: session) }
-            .toolbar {
-                SettingsLink {
-                    Label("Settings", systemImage: "gearshape")
+            AwakeControls(session: session)
+                .frame(width: 336, height: 224)
+                .onAppear { updates.start(session: session) }
+                .toolbar {
+                    SettingsLink {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+                    .help("Settings")
                 }
-                .help("Settings")
-            }
-            .alert("MyMacNeverSleeps", isPresented: Binding(get: { session.error != nil }, set: { _ in session.error = nil })) {
-                Button("OK") { session.error = nil }
-            } message: {
-                Text(session.error ?? "")
-            }
-            .environment(\.locale, language.locale)
+                .environment(\.locale, language.locale)
         }
         .windowResizability(.contentSize)
+
+        MenuBarExtra {
+            MenuPanel(session: session)
+                .environment(\.locale, language.locale)
+        } label: {
+            Image(nsImage: MenuGhost.image(for: session.status))
+                .accessibilityLabel(Text("MyMacNeverSleeps, \(Text(session.status.title))"))
+                .environment(\.locale, language.locale)
+        }
+        .menuBarExtraStyle(.window)
+        .onChange(of: session.error) { _, error in
+            guard let error else {
+                return
+            }
+
+            // The main window and menu panel can both be closed.
+            session.error = nil
+            let alert = NSAlert()
+            alert.messageText = "MyMacNeverSleeps"
+            alert.informativeText = error
+            alert.addButton(withTitle: AppLanguage.localized("OK"))
+            NSApp.activate()
+            alert.runModal()
+        }
 
         Settings {
             Preferences(session: session, updates: updates, language: $language)
